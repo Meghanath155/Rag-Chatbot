@@ -5,15 +5,15 @@ A Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF d
 ## 🚀 Features
 
 - Upload PDF documents.
-- Extract text from PDFs.
+- Extract text using PyPDF.
 - Detect document sections.
 - Split text into smaller chunks.
 - Generate embeddings using Sentence Transformers.
-- Store and retrieve embeddings using FAISS.
+- Perform similarity search using FAISS.
 - Retrieve relevant context for user questions.
 - Generate answers using Groq LLM.
 - Display retrieved source information.
-- Simple interactive interface using Streamlit.
+- Interactive interface using Streamlit.
 
 ## 🛠️ Tech Stack
 
@@ -32,14 +32,14 @@ A Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF d
 ## 🔄 How It Works
 
 1. User uploads a PDF document.
-2. PyPDF extracts text from the document.
+2. PyPDF extracts text from the PDF.
 3. The application identifies document sections.
 4. Recursive Character Text Splitter divides text into chunks.
 5. Sentence Transformers converts chunks into numerical embeddings.
 6. FAISS stores the embeddings and performs similarity search.
 7. User submits a question.
 8. The question is converted into an embedding.
-9. FAISS retrieves the most relevant chunks.
+9. FAISS retrieves relevant chunks.
 10. Retrieved context is passed to the Groq LLM.
 11. The LLM generates an answer based on the retrieved context.
 12. Streamlit displays the answer and source information.
@@ -49,59 +49,99 @@ A Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF d
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd RAG-Chatbot
+git clone https://github.com/Meghanath155/Rag-Chatbot.git
+cd Rag-Chatbot
+```
 
-2. Create a virtual environment
+### 2. Create a virtual environment
+
+```bash
 python -m venv venv
+```
 
-3. Activate the environment
-Windows:
+### 3. Activate the environment
+
+**Windows:**
+
+```bash
 venv\Scripts\activate
+```
 
-Linux / macOS:
+**Linux / macOS:**
+
+```bash
 source venv/bin/activate
+```
 
-4. Install dependencies
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-🔑 API Configuration
+## 🔑 API Configuration
+
 This project uses the Groq API.
-1. Get an API key from the Groq Console.
-2. Create a .env file in the project directory.
-3. Add the following:
-GROQ_API_KEY=your_groq_api_key
 
-Important: Never upload your .env file or expose your API key publicly.
-▶️ Run the Application
+1. Get an API key from the Groq Console.
+2. Create a `.env` file in the project directory.
+3. Add the following:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+**Important:** Never upload your `.env` file or expose your API key publicly.
+
+## ▶️ Run the Application
+
+```bash
 streamlit run frontend.py
+```
 
 Open the local Streamlit URL displayed in your terminal.
-📁 Project Structure
-RAG-Chatbot/
+
+## 📁 Project Structure
+
+```text
+Rag-Chatbot/
 │
 ├── frontend.py
 ├── rag_backend.py
+├── rag_pipeline.py
+├── rag_evaluation.py
+├── pdf_reader.py
+├── embeddings.py
+├── vector_store.py
+├── groq_test.py
+├── semantic_chunking.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+```
 
-⚠️ Limitations
-- Currently supports text-based PDFs; OCR for scanned documents is not included.
-- Section detection is designed primarily for resume-style headings.
-- FAISS index is maintained in the current application session and is not permanently stored.
+## ⚠️ Limitations
+
+- Supports text-based PDFs; OCR for scanned documents is not included.
+- Section detection is primarily designed for resume-style headings.
+- FAISS index is maintained during the current application session and is not permanently stored.
 - A Groq API key is required to generate answers.
 
-🎯 Learning Outcomes
+## 🎯 Learning Outcomes
+
 Through this project, I explored:
+
 - Retrieval-Augmented Generation (RAG).
-- Document loading and text extraction.
+- PDF text extraction.
 - Text chunking strategies.
 - Semantic embeddings.
-- Vector databases and similarity search.
+- Vector similarity search.
 - Context retrieval.
 - LLM integration.
 - Building AI applications using Streamlit.
 
-👨‍💻 Author
-Meghanath Yaddanapudi
+## 👨‍💻 Author
+
+**Meghanath Yaddanapudi**
+
+B.Tech – Artificial Intelligence and Data Science
