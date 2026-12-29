@@ -91,6 +91,7 @@ RAG-Chatbot/
 - Section detection is designed primarily for resume-style headings.
 - FAISS index is maintained in the current application session and is not permanently stored.
 - A Groq API key is required to generate answers.
+
 🎯 Learning Outcomes
 Through this project, I explored:
 - Retrieval-Augmented Generation (RAG).
@@ -101,5 +102,6 @@ Through this project, I explored:
 - Context retrieval.
 - LLM integration.
 - Building AI applications using Streamlit.
+
 👨‍💻 Author
 Meghanath Yaddanapudi
